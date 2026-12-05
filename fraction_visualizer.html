@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraction Lab — Interactive Math Visualizer</title>
+<style>
+:root{color-scheme:dark;--bg:#111827;--panel:#1b2638;--panel2:#202f45;--line:#34445d;--text:#f3f6fb;--muted:#aab7c9;--accent:#75b8ff;--green:#65d6a3;--orange:#ffc477}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#111827,#101722);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1050px;margin:0 auto;padding:28px 20px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:750}.top h1{font-size:clamp(27px,4vw,38px);margin:4px 0 0}.pill{border:1px solid var(--line);background:#172235;color:var(--muted);padding:7px 12px;border-radius:99px;font-size:12px}
+.intro{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:rgba(27,38,56,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 32px #0002}.card h2{font-size:17px;margin:0 0 15px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}.control{background:#172235;border:1px solid #2c3b52;border-radius:13px;padding:13px}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:9px}.control strong{color:var(--text);font-size:15px}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.fraction-display{display:flex;align-items:center;justify-content:center;gap:24px;padding:25px 8px 16px}.fraction{display:flex;flex-direction:column;align-items:center;font-size:38px;font-weight:800;line-height:1.15;min-width:65px}.fraction .rule{width:62px;height:3px;background:#d9e8fa;margin:5px 0;border-radius:4px}.fraction small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:7px}.bar-wrap{margin:6px 0 18px}.bar{height:48px;display:flex;overflow:hidden;border:2px solid #b5c7dc;border-radius:10px;background:#101927}.segment{flex:1;border-right:1px solid #111827;background:#26364d;position:relative}.segment:last-child{border:0}.segment.filled{background:linear-gradient(135deg,#55a8f7,#387ed0)}.bar-label{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+.circle-area{display:flex;justify-content:center;align-items:center;padding:4px 0 12px}.pie{width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--accent) var(--fill),#2a3b53 0);border:5px solid #d4e3f5;box-shadow:0 8px 25px #0003;position:relative}.pie:after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid #ffffff25}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.metric{background:#172235;border:1px solid #2c3b52;border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.metric strong{font-size:20px;display:block;margin-top:3px}
+.explain{color:var(--muted);font-size:13px;margin:12px 0 0}.callout{margin-top:16px;padding:13px 15px;border-left:3px solid var(--green);background:#152b2a;border-radius:8px;color:#d6f6e8}.equiv{display:flex;flex-wrap:wrap;gap:9px}.chip{background:#172235;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700}.chip em{font-style:normal;color:var(--green);margin-left:5px;font-size:12px}
+.practice{margin-top:16px}.question{font-size:15px;margin:0 0 12px}.answers{display:flex;flex-wrap:wrap;gap:8px}.answer{background:#172235;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 14px;cursor:pointer;font:inherit}.answer:hover{border-color:var(--accent)}.answer.correct{border-color:var(--green);background:#15332d}.answer.wrong{border-color:#f08a8a;background:#3a2229}.feedback{min-height:25px;margin-top:10px;color:var(--muted);font-size:13px}.footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){main{padding:18px 12px 32px}.card{padding:15px}.controls{gap:9px}.fraction-display{gap:14px}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">Mathematics for Trading · Interactive Lab</div><h1>Fraction Visualizer</h1></div>
+    <div class="pill">TEST VERSION 01 · FRACTIONS</div>
+  </div>
+  <p class="intro">Move the sliders and watch the same fraction change as a number, a shaded bar, a circle, a decimal and a percentage.</p>
+
+  <section class="grid">
+    <div class="card">
+      <h2>01 · Build a fraction</h2>
+      <div class="controls">
+        <div class="control"><label for="num">Numerator <strong id="numVal">1</strong></label><input id="num" type="range" min="0" max="8" value="3"></div>
+        <div class="control"><label for="den">Denominator <strong id="denVal">8</strong></label><input id="den" type="range" min="2" max="12" value="8"></div>
+      </div>
+      <div class="fraction-display">
+        <div class="fraction"><span id="topNum">3</span><span class="rule"></span><span id="bottomDen">8</span><small>fraction</small></div>
+        <div style="font-size:27px;color:var(--muted)">=</div>
+        <div><div style="font-size:30px;font-weight:800" id="decimalBig">0.375</div><div style="color:var(--muted);font-size:12px">decimal value</div></div>
+      </div>
+      <h2 style="margin-top:5px">02 · Fraction bar</h2>
+      <div class="bar-wrap"><div class="bar" id="bar" aria-label="Fraction bar"></div><div class="bar-label" id="barLabel">3 of 8 equal parts are shaded</div></div>
+      <h2>03 · Fraction circle</h2>
+      <div class="circle-area"><div class="pie" id="pie" role="img" aria-label="Fraction circle"></div></div>
+      <div class="metrics">
+        <div class="metric"><span>Decimal</span><strong id="decimal">0.375</strong></div>
+        <div class="metric"><span>Percentage</span><strong id="percent">37.5%</strong></div>
+        <div class="metric"><span>Parts left</span><strong id="left">5/8</strong></div>
+      </div>
+      <p class="explain" id="explain">The whole is split into 8 equal parts. 3 parts are selected.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>04 · Equivalent fractions</h2>
+        <p class="explain" style="margin-top:-7px;margin-bottom:13px">Multiply the numerator and denominator by the same number. The value stays the same.</p>
+        <div class="equiv" id="equiv"></div>
+        <div class="callout" id="equivText">3/8 and 6/16 represent the same proportion of a whole.</div>
+      </div>
+      <div class="card practice">
+        <h2>05 · Quick practice</h2>
+        <p class="question" id="question">What is 1/2 as a decimal?</p>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite">Choose an answer to check your understanding.</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>06 · Trading connection</h2>
+        <p class="explain" style="margin-top:0">Fractions are another way to express a proportion. For example, if 3 out of 8 equal units of a risk budget are allocated, that is 3/8 = 37.5% of the budget.</p>
+        <div class="callout">Trading link: percentages and proportions appear in risk allocation, position sizing and win-rate calculations. This visualizer teaches the arithmetic, not a trading signal.</div>
+      </div>
+    </div>
+  </section>
+  <div class="footer">Experiment freely · No answers are sent or saved · Runs locally in your browser</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const num=$('num'),den=$('den');
+function gcd(a,b){return b?gcd(b,a%b):a}
+function update(){
+  const n=+num.value,d=+den.value,p=n/d;
+  $('num').max=d;
+  $('numVal').textContent=n;$('denVal').textContent=d;
+  $('topNum').textContent=n;$('bottomDen').textContent=d;
+  $('decimalBig').textContent=p.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')||'0';
+  $('decimal').textContent=p.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')||'0';
+  $('percent').textContent=(p*100).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%';
+  $('left').textContent=(d-n)+'/'+d;
+  $('bar').innerHTML='';
+  for(let i=0;i<d;i++){const s=document.createElement('div');s.className='segment'+(i<n?' filled':'');s.title=i<n?'Selected part':'Unselected part';$('bar').appendChild(s)}
+  $('barLabel').textContent=`${n} of ${d} equal parts are shaded`;
+  $('pie').style.setProperty('--fill',(p*100)+'%');
+  $('pie').style.background=`conic-gradient(var(--accent) ${p*100}%, #2a3b53 0)`;
+  $('pie').setAttribute('aria-label',`${n} out of ${d} parts shaded`);
+  $('explain').textContent=`The whole is split into ${d} equal parts. ${n} ${n===1?'part is':'parts are'} selected.`;
+  const g=gcd(n,d),sn=n/g,sd=d/g;
+  $('equiv').innerHTML='';
+  [1,2,3,4].forEach(k=>{const el=document.createElement('div');el.className='chip';el.innerHTML=`${n*k}/${d*k}${k===1?'':' '}<em>${k===1?'original':'×'+k}</em>`;$('equiv').appendChild(el)});
+  $('equivText').textContent=`${n}/${d} simplifies to ${sn}/${sd}. Multiplying or dividing both parts by the same non-zero number keeps the value unchanged.`;
+}
+num.addEventListener('input',update);
+den.addEventListener('input',()=>{num.max=den.value;if(+num.value>+den.value)num.value=den.value;update()});
+const quiz=[
+ {q:'What is 1/2 as a decimal?',a:'0.5',o:['0.2','0.5','1.2']},
+ {q:'Which fraction is equivalent to 2/3?',a:'4/6',o:['3/6','4/6','2/6']},
+ {q:'What is 3/4 as a percentage?',a:'75%',o:['25%','34%','75%']},
+ {q:'Which is larger: 2/5 or 3/5?',a:'3/5',o:['2/5','3/5','They are equal']}
+];
+let qi=0;
+function renderQuiz(){
+ const q=quiz[qi];$('question').textContent=`${qi+1}/${quiz.length} · ${q.q}`;$('answers').innerHTML='';$('feedback').textContent='Choose an answer to check your understanding.';
+ q.o.forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(v===q.a){b.classList.add('correct');$('feedback').textContent='Correct! Nice work.'}else{b.classList.add('wrong');$('feedback').textContent=`Not quite. Correct answer: ${q.a}`}const next=document.createElement('button');next.className='answer';next.textContent=qi===quiz.length-1?'Restart quiz':'Next question';next.onclick=()=>{qi=(qi+1)%quiz.length;renderQuiz()};$('answers').appendChild(next)};$('answers').appendChild(b)});
+}
+update();renderQuiz();
+</script>
+</body>
+</html>
